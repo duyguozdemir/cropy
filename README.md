@@ -62,8 +62,8 @@ Learn:   bug report → regression test case → automated check
 ### Claude Code / local install
 
 ```bash
-git clone https://github.com/<your-username>/qa-skills.git
-cd qa-skills
+git clone https://github.com/duyguozdemir/cropy.git
+cd cropy
 
 # use globally across projects
 cp -r skills/* ~/.claude/skills/
@@ -110,31 +110,30 @@ cp -r skills/* .claude/skills/
 ## What the repo contains
 
 ```text
-qa-skills/
+cropy/
 ├── LICENSE
 ├── README.md
-├── skills/
-│   ├── bug-report-writer/
-│   │   ├── SKILL.md
-│   │   └── references/
-│   │       └── severity-guide.md
-│   ├── test-case-generator/
-│   │   ├── SKILL.md
-│   │   └── references/
-│   │       └── test-design-techniques.md
-│   ├── test-automation-writer/
-│   │   ├── SKILL.md
-│   │   └── references/
-│   │       └── frameworks.md
-│   ├── bug-hunter/
-│   │   ├── SKILL.md
-│   │   └── references/
-│   │       └── bug-patterns.md
-│   └── qa-effort-scorer/
-│       ├── SKILL.md
-│       └── references/
-│           └── effort-baselines.md
-└──
+└── skills/
+    ├── bug-report-writer/
+    │   ├── SKILL.md
+    │   └── references/
+    │       └── severity-guide.md
+    ├── test-case-generator/
+    │   ├── SKILL.md
+    │   └── references/
+    │       └── test-design-techniques.md
+    ├── test-automation-writer/
+    │   ├── SKILL.md
+    │   └── references/
+    │       └── frameworks.md
+    ├── bug-hunter/
+    │   ├── SKILL.md
+    │   └── references/
+    │       └── bug-patterns.md
+    └── qa-effort-scorer/
+        ├── SKILL.md
+        └── references/
+            └── effort-baselines.md
 ```
 
 ## The Cropy philosophy
@@ -158,7 +157,3 @@ Open a pull request if you want to add more frameworks, better examples, new tra
 ## License
 
 [MIT](LICENSE)
-
----
-
-If you want this project to feel even more like a premium open-source product, the next step is adding a stronger hero banner, a quick “before vs after” section, and a few product-style screenshots or workflow visuals.
