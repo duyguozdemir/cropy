@@ -25,24 +25,28 @@ Cropy gives your AI assistant a QA workflow that is structured, repeatable, and 
 
 Instead of asking the model to improvise, it follows a real QA process:
 
-1. write the bug report correctly
+1. estimate the testing effort
 2. generate meaningful test coverage
-3. automate the high-value checks
+3. hunt for likely bugs in the code change
+4. write the bug report correctly
+5. automate the high-value checks
 
-## The three skills
+## The five skills
 
 | Skill | What it does | Typical use |
 |---|---|---|
 | [bug-report-writer](skills/bug-report-writer/SKILL.md) | Turns rough notes, logs, screenshots, and crash details into a clear, reproducible report for Jira or GitHub | Bug logging and triage |
 | [test-case-generator](skills/test-case-generator/SKILL.md) | Builds positive, negative, edge, boundary, security, and accessibility test cases | Requirement coverage and QA planning |
 | [test-automation-writer](skills/test-automation-writer/SKILL.md) | Converts manual scenarios into stable automation for Playwright, Cypress, Maestro, Appium, and API testing | Automation and regression reduction |
+| [bug-hunter](skills/bug-hunter/SKILL.md) | Reads a code change as a tester and lists likely bugs with evidence and steps to confirm them | Pre-test scan of a PR or branch |
+| [qa-effort-scorer](skills/qa-effort-scorer/SKILL.md) | Estimates QA effort as a time range and an XS–XL size, with the calculation shown | Sprint and release planning |
 
 ### Flow
 
 ```text
-Bug note → bug report → test cases → automated checks
-    ↑                                          │
-    └──────────── defect becomes predictable and testable ─────┘
+Plan:    story → effort estimate → test cases → automated checks
+Verify:  code change → likely bugs → reproduced → bug report
+Learn:   bug report → regression test case → automated check
 ```
 
 ## Why QA teams like it
@@ -95,6 +99,14 @@ cp -r skills/* .claude/skills/
 
 > “This UI test is flaky. Fix it and explain the root cause.”
 
+### Bug hunting
+
+> “Compare this branch with main and find likely bugs before I start testing.”
+
+### Effort estimation
+
+> “How long will it take to test this story on iOS, Android and web? Show the calculation.”
+
 ## What the repo contains
 
 ```text
@@ -110,10 +122,18 @@ qa-skills/
 │   │   ├── SKILL.md
 │   │   └── references/
 │   │       └── test-design-techniques.md
-│   └── test-automation-writer/
+│   ├── test-automation-writer/
+│   │   ├── SKILL.md
+│   │   └── references/
+│   │       └── frameworks.md
+│   ├── bug-hunter/
+│   │   ├── SKILL.md
+│   │   └── references/
+│   │       └── bug-patterns.md
+│   └── qa-effort-scorer/
 │       ├── SKILL.md
 │       └── references/
-│           └── frameworks.md
+│           └── effort-baselines.md
 └──
 ```
 
