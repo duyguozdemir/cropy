@@ -1,0 +1,65 @@
+[
+  {
+    "id": "bug-hunter",
+    "path": "skills/bug-hunter",
+    "category": "verify",
+    "risk": "read-only",
+    "tags": [
+      "code-review",
+      "risk",
+      "pull-request"
+    ],
+    "description": "Read a code change (diff, branch, PR or files) as a tester and find likely bugs before manual testing starts, each with code evidence and steps to confirm it. Use when the user asks \"find bugs in this PR\", \"what could break here?\", \"where should I test first?\", or wants a pre-test bug scan. Not for writing up a bug that was already observed (use bug-report-writer) or for code style review."
+  },
+  {
+    "id": "bug-report-writer",
+    "path": "skills/bug-report-writer",
+    "category": "verify",
+    "risk": "read-only",
+    "tags": [
+      "jira",
+      "github-issues",
+      "triage"
+    ],
+    "description": "Turn messy bug notes, chat messages, screenshots, logs or screen recordings into a clear, reproducible bug report ready for Jira, GitHub Issues, Linear or Azure DevOps. Use when the user says \"write a bug report\", \"file this bug\", \"log an issue\", pastes a crash log, or describes something broken in an app or website."
+  },
+  {
+    "id": "qa-effort-scorer",
+    "path": "skills/qa-effort-scorer",
+    "category": "plan",
+    "risk": "read-only",
+    "tags": [
+      "estimation",
+      "sprint-planning",
+      "risk"
+    ],
+    "description": "Estimate the QA effort of a story, bug fix or release as a time range and an XS–XL size, based on risk, number of checks and test configurations, with the calculation shown. Use when the user asks \"how long will testing take?\", \"estimate QA effort\", \"size this ticket for QA\", or needs testing numbers for sprint planning. Not for estimating development time."
+  },
+  {
+    "id": "test-automation-writer",
+    "path": "skills/test-automation-writer",
+    "category": "automate",
+    "risk": "runs-code",
+    "tags": [
+      "playwright",
+      "cypress",
+      "maestro",
+      "appium",
+      "api"
+    ],
+    "description": "Convert manual test cases, Gherkin scenarios, bug reproduction steps or a described user flow into maintainable automated tests for Playwright (web, TS/JS/Python), Maestro (mobile YAML), Appium/WebdriverIO, Cypress, XCUITest, Espresso or REST API tests. Use when the user asks to automate a test, write an E2E/UI/API test, convert a test case to code, or fix a flaky test."
+  },
+  {
+    "id": "test-case-generator",
+    "path": "skills/test-case-generator",
+    "category": "plan",
+    "risk": "writes-files",
+    "tags": [
+      "test-design",
+      "gherkin",
+      "coverage",
+      "accessibility"
+    ],
+    "description": "Generate structured manual test cases (positive, negative, edge, boundary, security, accessibility) from a user story, PRD, acceptance criteria, Figma/screenshot, API spec or bug report, as a table, CSV for TestRail/Xray/Zephyr, or Gherkin (Given/When/Then). Use when the user asks for test cases, test scenarios, a test plan for a feature, or \"what should I test?\"."
+  }
+]

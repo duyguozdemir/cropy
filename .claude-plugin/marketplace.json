@@ -1,0 +1,12 @@
+{
+  "name": "cropy",
+  "description": "QA skills for AI agents",
+  "owner": { "name": "duyguozdemir", "url": "https://github.com/duyguozdemir" },
+  "plugins": [
+    {
+      "name": "cropy",
+      "source": "./",
+      "description": "All Cropy skills, from effort estimate to automated regression test."
+    }
+  ]
+}

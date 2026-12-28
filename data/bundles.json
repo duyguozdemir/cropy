@@ -1,0 +1,5 @@
+[
+  {"id": "sprint-planning", "name": "Sprint planning", "for": "QA leads sizing and preparing stories", "skills": ["qa-effort-scorer", "test-case-generator"]},
+  {"id": "manual-qa", "name": "Manual QA", "for": "Testers who design, explore and report", "skills": ["test-case-generator", "bug-hunter", "bug-report-writer"]},
+  {"id": "automation", "name": "Automation", "for": "Engineers turning scenarios into stable tests", "skills": ["test-case-generator", "test-automation-writer"]}
+]

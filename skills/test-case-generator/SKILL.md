@@ -1,6 +1,11 @@
 ---
 name: test-case-generator
 description: Generate structured manual test cases (positive, negative, edge, boundary, security, accessibility) from a user story, PRD, acceptance criteria, Figma/screenshot, API spec or bug report, as a table, CSV for TestRail/Xray/Zephyr, or Gherkin (Given/When/Then). Use when the user asks for test cases, test scenarios, a test plan for a feature, or "what should I test?".
+license: MIT
+metadata:
+  category: plan
+  risk: writes-files
+  tags: "test-design, gherkin, coverage, accessibility"
 ---
 
 # Test Case Generator

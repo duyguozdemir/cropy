@@ -1,6 +1,11 @@
 ---
 name: bug-report-writer
 description: Turn messy bug notes, chat messages, screenshots, logs or screen recordings into a clear, reproducible bug report ready for Jira, GitHub Issues, Linear or Azure DevOps. Use when the user says "write a bug report", "file this bug", "log an issue", pastes a crash log, or describes something broken in an app or website.
+license: MIT
+metadata:
+  category: verify
+  risk: read-only
+  tags: "jira, github-issues, triage"
 ---
 
 # Bug Report Writer

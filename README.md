@@ -31,23 +31,29 @@ Instead of asking the model to improvise, it follows a real QA process:
 4. write the bug report correctly
 5. automate the high-value checks
 
-## The five skills
+## Skills
 
-| Skill | What it does | Typical use |
-|---|---|---|
-| [bug-report-writer](skills/bug-report-writer/SKILL.md) | Turns rough notes, logs, screenshots, and crash details into a clear, reproducible report for Jira or GitHub | Bug logging and triage |
-| [test-case-generator](skills/test-case-generator/SKILL.md) | Builds positive, negative, edge, boundary, security, and accessibility test cases | Requirement coverage and QA planning |
-| [test-automation-writer](skills/test-automation-writer/SKILL.md) | Converts manual scenarios into stable automation for Playwright, Cypress, Maestro, Appium, and API testing | Automation and regression reduction |
-| [bug-hunter](skills/bug-hunter/SKILL.md) | Reads a code change as a tester and lists likely bugs with evidence and steps to confirm them | Pre-test scan of a PR or branch |
-| [qa-effort-scorer](skills/qa-effort-scorer/SKILL.md) | Estimates QA effort as a time range and an XS–XL size, with the calculation shown | Sprint and release planning |
+<!-- skills:start -->
+| Skill | Stage | What it does | Risk |
+|---|---|---|---|
+| [qa-effort-scorer](skills/qa-effort-scorer/SKILL.md) | Plan | Estimate the QA effort of a story, bug fix or release as a time range and an XS–XL size, based on risk, number of checks and test configurations, with the calculation shown. | `read-only` |
+| [test-case-generator](skills/test-case-generator/SKILL.md) | Plan | Generate structured manual test cases (positive, negative, edge, boundary, security, accessibility) from a user story, PRD, acceptance criteria, Figma/screenshot, API spec or bug report, as a table, CSV for TestRail/Xray/Zephyr, or Gherkin (Given/When/Then). | `writes-files` |
+| [bug-hunter](skills/bug-hunter/SKILL.md) | Verify | Read a code change (diff, branch, PR or files) as a tester and find likely bugs before manual testing starts, each with code evidence and steps to confirm it. | `read-only` |
+| [bug-report-writer](skills/bug-report-writer/SKILL.md) | Verify | Turn messy bug notes, chat messages, screenshots, logs or screen recordings into a clear, reproducible bug report ready for Jira, GitHub Issues, Linear or Azure DevOps. | `read-only` |
+| [test-automation-writer](skills/test-automation-writer/SKILL.md) | Automate | Convert manual test cases, Gherkin scenarios, bug reproduction steps or a described user flow into maintainable automated tests for Playwright (web, TS/JS/Python), Maestro (mobile YAML), Appium/WebdriverIO, Cypress, XCUITest, Espresso or REST API tests. | `runs-code` |
+<!-- skills:end -->
 
-### Flow
+Bundles and risk levels are in the [catalog](CATALOG.md).
+
+### Workflows
 
 ```text
 Plan:    story → effort estimate → test cases → automated checks
 Verify:  code change → likely bugs → reproduced → bug report
 Learn:   bug report → regression test case → automated check
 ```
+
+Each line is a step-by-step playbook with example prompts in [docs/workflows.md](docs/workflows.md).
 
 ## Why QA teams like it
 
@@ -59,19 +65,28 @@ Learn:   bug report → regression test case → automated check
 
 ## Install
 
-### Claude Code / local install
+### Claude Code plugin
+
+```bash
+claude plugin marketplace add duyguozdemir/cropy
+claude plugin install cropy@cropy
+```
+
+### Choose skills or a bundle
+
+Needs Python 3.9 or later. Skills go to `~/.claude/skills` unless you set `--dest`.
 
 ```bash
 git clone https://github.com/duyguozdemir/cropy.git
 cd cropy
 
-# use globally across projects
-cp -r skills/* ~/.claude/skills/
-
-# or install only in a specific project
-mkdir -p .claude/skills
-cp -r skills/* .claude/skills/
+python scripts/cropy.py list
+python scripts/cropy.py install --bundle manual-qa
+python scripts/cropy.py install --skill bug-hunter --dest /path/to/project/.claude/skills
+python scripts/cropy.py install --all --dry-run
 ```
+
+For another agent that reads `SKILL.md` files, pass its skills folder as `--dest`.
 
 ### Claude.ai / Claude Desktop
 
@@ -111,29 +126,14 @@ cp -r skills/* .claude/skills/
 
 ```text
 cropy/
-├── LICENSE
-├── README.md
-└── skills/
-    ├── bug-report-writer/
-    │   ├── SKILL.md
-    │   └── references/
-    │       └── severity-guide.md
-    ├── test-case-generator/
-    │   ├── SKILL.md
-    │   └── references/
-    │       └── test-design-techniques.md
-    ├── test-automation-writer/
-    │   ├── SKILL.md
-    │   └── references/
-    │       └── frameworks.md
-    ├── bug-hunter/
-    │   ├── SKILL.md
-    │   └── references/
-    │       └── bug-patterns.md
-    └── qa-effort-scorer/
-        ├── SKILL.md
-        └── references/
-            └── effort-baselines.md
+├── skills/              one folder per skill: SKILL.md and references/
+├── data/                bundles and workflows
+├── docs/                workflows and the skill template
+├── scripts/cropy.py     list, install, validate, build
+├── tests/               tests for the script
+├── .claude-plugin/      Claude Code plugin
+├── CATALOG.md           generated catalog
+└── skills_index.json    generated index for tools
 ```
 
 ## The Cropy philosophy
@@ -152,7 +152,7 @@ That is what Cropy aims to do.
 
 ## Contributing
 
-Open a pull request if you want to add more frameworks, better examples, new tracker formats, or stronger testing patterns.
+Open a pull request if you want to add a skill, more frameworks, better examples or new tracker formats. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

@@ -1,6 +1,11 @@
 ---
 name: bug-hunter
 description: Read a code change (diff, branch, PR or files) as a tester and find likely bugs before manual testing starts, each with code evidence and steps to confirm it. Use when the user asks "find bugs in this PR", "what could break here?", "where should I test first?", or wants a pre-test bug scan. Not for writing up a bug that was already observed (use bug-report-writer) or for code style review.
+license: MIT
+metadata:
+  category: verify
+  risk: read-only
+  tags: "code-review, risk, pull-request"
 ---
 
 # Bug Hunter

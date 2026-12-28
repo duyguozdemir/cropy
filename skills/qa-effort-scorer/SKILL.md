@@ -1,6 +1,11 @@
 ---
 name: qa-effort-scorer
 description: Estimate the QA effort of a story, bug fix or release as a time range and an XS–XL size, based on risk, number of checks and test configurations, with the calculation shown. Use when the user asks "how long will testing take?", "estimate QA effort", "size this ticket for QA", or needs testing numbers for sprint planning. Not for estimating development time.
+license: MIT
+metadata:
+  category: plan
+  risk: read-only
+  tags: "estimation, sprint-planning, risk"
 ---
 
 # QA Effort Scorer

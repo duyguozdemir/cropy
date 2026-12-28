@@ -1,0 +1,10 @@
+{
+  "name": "cropy",
+  "version": "0.2.0",
+  "description": "QA skills for AI agents: effort estimates, test cases, bug hunting, bug reports and test automation.",
+  "author": { "name": "duyguozdemir", "url": "https://github.com/duyguozdemir" },
+  "homepage": "https://github.com/duyguozdemir/cropy",
+  "repository": "https://github.com/duyguozdemir/cropy",
+  "license": "MIT",
+  "keywords": ["qa", "testing", "test-automation", "bug-report", "agent-skills"]
+}

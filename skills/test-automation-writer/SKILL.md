@@ -1,6 +1,11 @@
 ---
 name: test-automation-writer
 description: Convert manual test cases, Gherkin scenarios, bug reproduction steps or a described user flow into maintainable automated tests for Playwright (web, TS/JS/Python), Maestro (mobile YAML), Appium/WebdriverIO, Cypress, XCUITest, Espresso or REST API tests. Use when the user asks to automate a test, write an E2E/UI/API test, convert a test case to code, or fix a flaky test.
+license: MIT
+metadata:
+  category: automate
+  risk: runs-code
+  tags: "playwright, cypress, maestro, appium, api"
 ---
 
 # Test Automation Writer

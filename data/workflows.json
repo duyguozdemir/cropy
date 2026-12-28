@@ -1,0 +1,14 @@
+[
+  {"id": "plan-a-story", "name": "Plan a story", "goal": "Go from a story to sized, automated coverage.", "steps": [
+    {"skill": "qa-effort-scorer", "do": "Estimate the effort and set the test depth from risk.", "prompt": "Estimate the QA effort for this story on iOS, Android and web."},
+    {"skill": "test-case-generator", "do": "Write the counted checks as test cases.", "prompt": "Write test cases for this story, following the depth in the estimate."},
+    {"skill": "test-automation-writer", "do": "Automate the High priority cases.", "prompt": "Automate the High priority cases with Playwright."}]},
+  {"id": "verify-a-pull-request", "name": "Verify a pull request", "goal": "Find likely bugs before manual testing and report the ones you reproduce.", "steps": [
+    {"skill": "bug-hunter", "do": "List suspects with evidence and confirmation steps.", "prompt": "Compare this branch with main and find likely bugs."},
+    {"skill": null, "do": "Reproduce each suspect yourself. A suspect is not a bug until someone has seen it happen."},
+    {"skill": "bug-report-writer", "do": "Report only the suspects you reproduced.", "prompt": "Suspect 1 is confirmed, 5 of 5 tries. Write the bug report for Jira."}]},
+  {"id": "learn-from-a-bug", "name": "Learn from a bug", "goal": "Make sure a fixed bug stays fixed.", "steps": [
+    {"skill": "bug-report-writer", "do": "Turn the notes into a reproducible report.", "prompt": "Write a bug report from these notes."},
+    {"skill": "test-case-generator", "do": "Write a regression case and its close variants.", "prompt": "Turn this bug report into regression test cases."},
+    {"skill": "test-automation-writer", "do": "Automate the regression case.", "prompt": "Automate the regression case in the repo's test framework."}]}
+]
