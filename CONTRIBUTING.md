@@ -7,9 +7,9 @@ Cropy stays small on purpose. A new skill should solve a QA task that no existin
 3. Run:
 
    ```bash
-   python scripts/cropy.py build
-   python scripts/cropy.py validate
-   python -m unittest discover -s tests
+   python3 scripts/cropy.py build
+   python3 scripts/cropy.py validate
+   python3 -m unittest discover -s tests
    ```
 
 4. Try the skill on a real example and include the prompt and result in your pull request.

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Cropy library tool. Python 3.9+, no dependencies.
 
-  python scripts/cropy.py list
-  python scripts/cropy.py install --bundle manual-qa [--dest DIR] [--dry-run]
-  python scripts/cropy.py validate
-  python scripts/cropy.py build [--check]
+  python3 scripts/cropy.py list
+  python3 scripts/cropy.py install --bundle manual-qa [--dest DIR] [--dry-run]
+  python3 scripts/cropy.py validate
+  python3 scripts/cropy.py build [--check]
 """
 import argparse
 import json
@@ -203,7 +203,7 @@ def main(argv=None, root=Path(__file__).resolve().parent.parent):
                  if not (root / n).is_file() or (root / n).read_text(encoding="utf-8") != text]
         if args.check:
             if stale:
-                print(f"Out of date: {', '.join(stale)}\nRun: python scripts/cropy.py build", file=sys.stderr)
+                print(f"Out of date: {', '.join(stale)}\nRun: python3 scripts/cropy.py build", file=sys.stderr)
             return 1 if stale else 0
         for name, text in render(root, skills, bundles, workflows).items():
             (root / name).write_text(text, encoding="utf-8", newline="\n")

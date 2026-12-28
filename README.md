@@ -86,10 +86,10 @@ Needs Python 3.9 or later. Skills go to `~/.claude/skills` unless you set `--des
 git clone https://github.com/duyguozdemir/cropy.git
 cd cropy
 
-python scripts/cropy.py list
-python scripts/cropy.py install --bundle manual-qa
-python scripts/cropy.py install --skill bug-hunter --dest /path/to/project/.claude/skills
-python scripts/cropy.py install --all --dry-run
+python3 scripts/cropy.py list
+python3 scripts/cropy.py install --bundle manual-qa
+python3 scripts/cropy.py install --skill bug-hunter --dest /path/to/project/.claude/skills
+python3 scripts/cropy.py install --all --dry-run
 ```
 
 For another agent that reads `SKILL.md` files, pass its skills folder as `--dest`.
