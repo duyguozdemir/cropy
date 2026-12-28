@@ -35,7 +35,7 @@ class CropyTest(unittest.TestCase):
         self.assertIn("name must match", self.errors())
 
     def test_unknown_risk_is_rejected(self):
-        self.edit("risk: read-only", "risk: harmless")
+        self.edit("risk: runs-code", "risk: harmless")
         self.assertIn("risk must be", self.errors())
 
     def test_missing_reference_is_rejected(self):

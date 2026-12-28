@@ -4,17 +4,17 @@ description: Read a code change (diff, branch, PR or files) as a tester and find
 license: MIT
 metadata:
   category: verify
-  risk: read-only
+  risk: runs-code
   tags: "code-review, risk, pull-request"
 ---
 
 # Bug Hunter
 
-Find the bugs a tester would want to know about before opening the app. Every result is a **suspect**, not a confirmed bug, until someone reproduces it.
+Find the bugs a tester would want to know about before opening the app. Every result is a **suspect**, not a confirmed bug, until someone reproduces it or a test run confirms it.
 
 ## Ground rules
 
-- **Read only.** Do not edit code, change branches, post comments or create tickets unless the user asks.
+- **Leave the project untouched.** Do not edit its code, change branches, post comments or create tickets unless the user asks. Test runs happen only in a temporary copy (step 6).
 - **Evidence or nothing.** Every suspect points to a file and line and names the input or state that triggers it.
 - **User-visible impact.** Report wrong behavior, lost data, crashes and security holes. Skip naming, formatting and refactoring ideas.
 - **An empty result is valid.** Never add weak suspects to make the list look fuller.
@@ -26,7 +26,8 @@ Find the bugs a tester would want to know about before opening the app. Every re
 3. **Read beyond the diff.** Open the changed functions in full, then their callers and the code that consumes their output. Many bugs sit in an unchanged caller that relied on the old behavior.
 4. **Attack each promise.** Ask "which input, state or timing makes this false?" and use `references/bug-patterns.md` for the kinds of code that changed. Also look for promises that no code implements.
 5. **Try to disprove each suspect.** Look for a guard, validation, type, framework guarantee or test that makes it impossible. Drop it if you find one. If the answer depends on something you cannot see (server config, another repo), keep it only as an open question.
-6. **Rank and report** using the format below.
+6. **Confirm by running, when you can.** If the user agrees and the project can run locally, test each suspect in a temporary copy, never in the user's project. Use fake data and mocked services, so nothing reaches a real account or costs money. Include one control check that should pass, to prove the test setup works. Mark each suspect `Confirmed`, `Not reproduced` or `Not run`, and drop a suspect only when the run disproves it.
+7. **Rank and report** using the format below.
 
 ## Confidence
 
@@ -45,9 +46,9 @@ Rate suggested severity S1–S4: S1 = core flow, money, data loss or security; S
 **Compared:** feature/promo-code against main (6 files)
 **Result:** 1 suspect, 1 open question
 
-| # | Suspect | Severity | Confidence | Promise |
-|---|---|---|---|---|
-| 1 | Discount is applied twice when "Apply" is double-tapped | S1 | High | P2 |
+| # | Suspect | Severity | Confidence | Run | Promise |
+|---|---|---|---|---|---|
+| 1 | Discount is applied twice when "Apply" is double-tapped | S1 | High | Not run | P2 |
 
 ### 1. Discount is applied twice when "Apply" is double-tapped
 - **Where:** `src/cart/promo.ts:48`
@@ -78,7 +79,7 @@ Rate suggested severity S1–S4: S1 = core flow, money, data loss or security; S
 
 - [ ] Does every suspect have a location, a trigger and steps with concrete data?
 - [ ] Did I try to disprove each one?
-- [ ] Are suspects worded as likely, not as confirmed?
+- [ ] Is a suspect called confirmed only if a run showed it, and is every other one worded as likely?
 - [ ] Is existing behavior that this change did not cause labeled `pre-existing`?
 - [ ] Did I say what I could not check? "No problem found" does not mean "works".
 - [ ] Are secrets and personal data found in the code left out of the report?

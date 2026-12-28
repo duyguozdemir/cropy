@@ -1,4 +1,10 @@
-# Cropy
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.png">
+    <img src="assets/logo-light.png" alt="Cropy" width="360">
+  </picture>
+</h1>
 
 > QA workflows for AI agents. Less noise. More signal. Better releases.
 
@@ -38,7 +44,7 @@ Instead of asking the model to improvise, it follows a real QA process:
 |---|---|---|---|
 | [qa-effort-scorer](skills/qa-effort-scorer/SKILL.md) | Plan | Estimate the QA effort of a story, bug fix or release as a time range and an XS–XL size, based on risk, number of checks and test configurations, with the calculation shown. | `read-only` |
 | [test-case-generator](skills/test-case-generator/SKILL.md) | Plan | Generate structured manual test cases (positive, negative, edge, boundary, security, accessibility) from a user story, PRD, acceptance criteria, Figma/screenshot, API spec or bug report, as a table, CSV for TestRail/Xray/Zephyr, or Gherkin (Given/When/Then). | `writes-files` |
-| [bug-hunter](skills/bug-hunter/SKILL.md) | Verify | Read a code change (diff, branch, PR or files) as a tester and find likely bugs before manual testing starts, each with code evidence and steps to confirm it. | `read-only` |
+| [bug-hunter](skills/bug-hunter/SKILL.md) | Verify | Read a code change (diff, branch, PR or files) as a tester and find likely bugs before manual testing starts, each with code evidence and steps to confirm it. | `runs-code` |
 | [bug-report-writer](skills/bug-report-writer/SKILL.md) | Verify | Turn messy bug notes, chat messages, screenshots, logs or screen recordings into a clear, reproducible bug report ready for Jira, GitHub Issues, Linear or Azure DevOps. | `read-only` |
 | [test-automation-writer](skills/test-automation-writer/SKILL.md) | Automate | Convert manual test cases, Gherkin scenarios, bug reproduction steps or a described user flow into maintainable automated tests for Playwright (web, TS/JS/Python), Maestro (mobile YAML), Appium/WebdriverIO, Cypress, XCUITest, Espresso or REST API tests. | `runs-code` |
 <!-- skills:end -->

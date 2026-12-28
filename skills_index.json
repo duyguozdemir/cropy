@@ -3,7 +3,7 @@
     "id": "bug-hunter",
     "path": "skills/bug-hunter",
     "category": "verify",
-    "risk": "read-only",
+    "risk": "runs-code",
     "tags": [
       "code-review",
       "risk",
